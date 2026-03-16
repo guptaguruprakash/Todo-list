@@ -34,12 +34,12 @@ load_env_file()
 
 
 app = Flask(__name__, template_folder="template", static_folder="static")
-app.secret_key = os.getenv("SECRET_KEY",)
+app.secret_key = os.getenv("SECRET_KEY","yor_key")
 
 MAIL_HOST = os.getenv("MAIL_HOST", "smtp.gmail.com")
 MAIL_PORT = int(os.getenv("MAIL_PORT", "587"))
-MAIL_USER = os.getenv("MAIL_USER", )
-MAIL_PASSWORD = os.getenv("MAIL_PASSWORD",)
+MAIL_USER = os.getenv("MAIL_USER", "your_gmail")
+MAIL_PASSWORD = os.getenv("MAIL_PASSWORD","your_password")
 MAIL_SENDER = os.getenv("MAIL_SENDER", MAIL_USER)
 APP_BASE_URL = os.getenv("APP_BASE_URL", "").strip()
 
@@ -47,7 +47,7 @@ DB_CONFIG = {
     "host": os.getenv("DB_HOST", "127.0.0.1"),
     "port": int(os.getenv("DB_PORT", "3306")),
     "user": os.getenv("DB_USER", "root"),
-    "password": os.getenv("DB_PASSWORD", ),
+    "password": os.getenv("DB_PASSWORD","" ),
     "database": os.getenv("DB_NAME", "flask_todo"),
 }
 
