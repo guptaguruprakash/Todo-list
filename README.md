@@ -126,13 +126,7 @@ source venv/bin/activate
 
 ## 3. Install Dependencies
 
-Create `requirements.txt`:
 
-```
-Flask
-mysql-connector-python
-Werkzeug
-```
 
 Install dependencies:
 
