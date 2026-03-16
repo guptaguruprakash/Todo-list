@@ -34,12 +34,12 @@ load_env_file()
 
 
 app = Flask(__name__, template_folder="template", static_folder="static")
-app.secret_key = os.getenv("SECRET_KEY","yor_key")
+app.secret_key = os.getenv("SECRET_KEY") or secrets.token_hex(32)
 
 MAIL_HOST = os.getenv("MAIL_HOST", "smtp.gmail.com")
 MAIL_PORT = int(os.getenv("MAIL_PORT", "587"))
-MAIL_USER = os.getenv("MAIL_USER", "your_gmail")
-MAIL_PASSWORD = os.getenv("MAIL_PASSWORD","your_password")
+MAIL_USER = os.getenv("MAIL_USER", "")
+MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")
 MAIL_SENDER = os.getenv("MAIL_SENDER", MAIL_USER)
 APP_BASE_URL = os.getenv("APP_BASE_URL", "").strip()
 
@@ -403,4 +403,8 @@ def delete_todo(todo_id):
 
 if __name__ == "__main__":
     initialize_database_once()
-    app.run(host="0.0.0.0", port=3000, debug=True)
+    app.run(
+        host="0.0.0.0",
+        port=int(os.getenv("PORT", "3000")),
+        debug=os.getenv("FLASK_DEBUG", "1") == "1",
+    )
