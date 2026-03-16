@@ -11,7 +11,7 @@ env/
 # Flask instance and environment files
 instance/
 .env
-.env.*
+
 
 # Test and coverage artifacts
 .pytest_cache/
