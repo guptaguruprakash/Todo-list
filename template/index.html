@@ -1,0 +1,58 @@
+{% extends 'layout.html' %}
+
+{% block title %}Todo App{% endblock %}
+
+{% block main %}
+<section class="max-w-3xl mx-auto px-4 py-10">
+    <div class="rounded-3xl bg-white dark:bg-slate-900 shadow-xl border border-gray-200 dark:border-slate-800 p-6 sm:p-8">
+        <div class="mb-6 text-center">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-800 dark:text-white">Todo List</h2>
+            <p class="mt-2 text-gray-500 dark:text-slate-400">Stay organized and finish your tasks.</p>
+        </div>
+
+        <form action="{{ url_for('add_todo') }}" method="POST" class="flex flex-col sm:flex-row gap-3 mb-6">
+            <input 
+                type="text" 
+                name="task" 
+                placeholder="Enter a new task..."
+                class="flex-1 rounded-2xl border border-gray-300 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 px-4 py-3 text-gray-800 dark:text-white outline-none focus:ring-2 focus:ring-blue-500"
+                required
+            >
+            <button 
+                type="submit"
+                class="rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 transition"
+            >
+                Add Task
+            </button>
+        </form>
+
+        {% if todos %}
+            <ul class="space-y-3">
+                {% for todo in todos %}
+                <li class="flex items-center justify-between gap-3 rounded-2xl border border-gray-200 dark:border-slate-800 bg-gray-50 dark:bg-slate-800 px-4 py-3">
+                    <span class="flex-1 text-base sm:text-lg {% if todo.done %}line-through text-gray-400 dark:text-slate-500{% else %}text-gray-800 dark:text-white{% endif %}">
+                        {{ todo.text }}
+                    </span>
+
+                    <div class="flex items-center gap-2">
+                        <a href="{{ url_for('complete_todo', todo_id=todo.id) }}"
+                           class="rounded-xl px-4 py-2 text-sm font-medium bg-green-500 hover:bg-green-600 text-white transition">
+                            {% if todo.done %}Undo{% else %}Done{% endif %}
+                        </a>
+
+                        <a href="{{ url_for('delete_todo', todo_id=todo.id) }}"
+                           class="rounded-xl px-4 py-2 text-sm font-medium bg-red-500 hover:bg-red-600 text-white transition">
+                            Delete
+                        </a>
+                    </div>
+                </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="rounded-2xl border border-dashed border-gray-300 dark:border-slate-700 p-8 text-center">
+                <p class="text-gray-500 dark:text-slate-400 text-lg">No tasks yet. Add your first one.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

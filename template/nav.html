@@ -1,0 +1,64 @@
+<nav class="sticky top-0 z-50 border-b border-white/10 bg-linear-to-r from-blue-700 via-blue-600 to-indigo-600 text-white shadow-lg backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-4">
+            
+            <!-- Logo -->
+            <a href="/" class="flex items-center gap-3 group">
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20 backdrop-blur-sm transition group-hover:scale-105">
+                    <svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V4m8 3V4M4 11h16M5 20h14a1 1 0 001-1V8a2 2 0 00-2-2H6a2 2 0 00-2 2v11a1 1 0 001 1z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold tracking-tight">MyFlaskApp</h1>
+                    <p class="text-xs text-blue-100/80 hidden sm:block">Clean Flask UI</p>
+                </div>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-3">
+                <a href="/" class="rounded-full px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Home</a>
+                {% if session.get('user_id') %}
+                    <span class="rounded-full px-4 py-2 text-sm font-medium bg-white/10 text-white/95">Hi, {{ session.get('username', 'User') }}</span>
+                    <a href="{{ url_for('logout') }}" class="rounded-full px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="rounded-full px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Login</a>
+                    <a href="{{ url_for('signup') }}" class="rounded-full px-4 py-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Sign up</a>
+                {% endif %}
+            </div>
+
+            <!-- Right buttons -->
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button" class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white shadow-sm ring-1 ring-white/20 backdrop-blur-sm transition hover:bg-white/25" aria-label="Toggle dark mode">
+                    <svg id="theme-icon-sun" class="h-5 w-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25M12 18.75V21M4.22 4.22l1.59 1.59M18.19 18.19l1.59 1.59M3 12h2.25M18.75 12H21M4.22 19.78l1.59-1.59M18.19 5.81l1.59-1.59M12 16a4 4 0 100-8 4 4 0 000 8z"></path>
+                    </svg>
+                    <svg id="theme-icon-moon" class="h-5 w-5 dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3c0 4.97 4.03 9 9 9z"></path>
+                    </svg>
+                    <span class="hidden sm:inline">Theme</span>
+                </button>
+
+                <button id="menu-toggle" type="button" class="md:hidden inline-flex items-center justify-center rounded-full bg-white/15 p-2.5 ring-1 ring-white/20 transition hover:bg-white/25" aria-expanded="false" aria-controls="mobile-menu" aria-label="Toggle navigation menu">
+                    <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4">
+            <div class="mt-2 space-y-2 rounded-2xl bg-white/10 p-3 ring-1 ring-white/15 backdrop-blur-sm">
+                <a href="/" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Home</a>
+                {% if session.get('user_id') %}
+                    <p class="rounded-xl px-4 py-2.5 text-sm font-medium bg-white/10 text-white/95">Hi, {{ session.get('username', 'User') }}</p>
+                    <a href="{{ url_for('logout') }}" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Login</a>
+                    <a href="{{ url_for('signup') }}" class="block rounded-xl px-4 py-2.5 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white">Sign up</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
